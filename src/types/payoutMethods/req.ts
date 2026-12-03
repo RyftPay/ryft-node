@@ -11,7 +11,7 @@ export interface CreatePayoutMethodRequest {
 
 export interface UpdatePayoutMethodRequest {
     displayName?: string | null | undefined;
-    bankAccount: BankAccountRequest;
+    bankAccount?: BankAccountRequest | null | undefined;
     default?: boolean | null | undefined;
 }
 

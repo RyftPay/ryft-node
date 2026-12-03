@@ -1,3 +1,5 @@
+import { UpdatePayoutMethodRequest } from '../../../../src/types/payoutMethods/req';
+
 export const mockUpdatePayoutMethodRequest = {
     "displayName": "string",
     "default": true,
@@ -15,4 +17,8 @@ export const mockUpdatePayoutMethodRequest = {
             "region": "string"
         }
     }
+}
+
+export const mockUpdatePayoutMethodRequest_DefaultOnly: UpdatePayoutMethodRequest = {
+    "default": true
 }

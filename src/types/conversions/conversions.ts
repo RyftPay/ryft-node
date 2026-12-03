@@ -53,7 +53,7 @@ export interface Conversion {
    * currency of the account's default payout method. `reason` and `createdBy`
    * are not set for automatic conversions.
    */
-  triggerType?: ConversionTriggerType | null | undefined;
+  triggerType: ConversionTriggerType;
   reason?: string | null | undefined;
   /**
    * The date the converted funds are expected to settle, in `yyyy-MM-dd` format.
