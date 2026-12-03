@@ -4,7 +4,7 @@ import { Ryft } from '../../../src';
 import { defaultHeaders, mockErrorResponse, mockSecretKey } from '../mockData';
 import { mockCreatePayoutMethodRequest_EURBankAccount, mockCreatePayoutMethodRequest_GBPBankAccount, mockCreatePayoutMethodRequest_USDBankAccount } from './mockData/mockCreatePayoutMethodReq';
 import { RyftError } from '../../../src/types/errors';
-import { mockUpdatePayoutMethodRequest } from './mockData/mockUpdatePayoutMethodReq';
+import { mockUpdatePayoutMethodRequest, mockUpdatePayoutMethodRequest_DefaultOnly } from './mockData/mockUpdatePayoutMethodReq';
 
 const mockedFetch = jest.fn() as jest.MockedFunction<typeof global.fetch>;
 
@@ -255,6 +255,29 @@ describe('payoutMethods', () => {
                 body: JSON.stringify(mockUpdatePayoutMethodRequest),
             });
 
+        });
+
+        test('success nominating default without bank account', async () => {
+            const accountId = 'acc_123'
+            const payoutMethodId = 'pmt_123'
+
+            mockedFetch.mockImplementation(async () =>
+                Promise.resolve({
+                    json: async () => mockPayoutMethod,
+                    ok: true,
+                    status: 200,
+                } as Response)
+            );
+
+            const client = new Ryft({ secretKey: mockSecretKey });
+            const result = await client.payoutMethods.update(accountId, payoutMethodId, mockUpdatePayoutMethodRequest_DefaultOnly);
+
+            expect(result).toEqual(mockPayoutMethod);
+            expect(global.fetch).toHaveBeenCalledWith(`https://sandbox-api.ryftpay.com/v1/accounts/${accountId}/payout-methods/${payoutMethodId}`, {
+                method: 'PATCH',
+                headers: defaultHeaders,
+                body: JSON.stringify({ default: true }),
+            });
         });
 
         test('failure', async () => {
